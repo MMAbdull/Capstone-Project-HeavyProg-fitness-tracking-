@@ -6,13 +6,13 @@ from .models import Workout, Exercise, WorkoutExercises
 
 class WorkoutAdmin(admin.ModelAdmin):
     list_display = (
-        'user'
-        ,'naem'
-        ,'date'
-        ,'duration'
-        ,'workout_type'
-        ,'difficulty'
-        ,'completed',
+        'user',
+        'name',
+        'date',
+        'duration',
+        'workout_type',
+        'difficulty',
+        'completed',
         'created_at',
         
         )
@@ -43,7 +43,7 @@ class WorkoutExerciseAdmin(admin.ModelAdmin):
         'created_at',
         )
     
-    list_filter = ('completed')
+    list_filter = ('completed','workout__date')
     search_fields =  ('workout__name','exercise__name')
     ordering = ('-created_at',)
     
