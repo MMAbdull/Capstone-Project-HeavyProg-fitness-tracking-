@@ -13,7 +13,7 @@
         <nav>
             <a href="{% url 'homepage' %}">Home</a>
             <a href="{% url 'workout-index' %}">Workouts</a>
-            <a href="#">Exercises (soon)</a>
+            <a href="{% url "exercise-index" %}">Exercises</a>
             <a href="#">Workout Exercises (soon)</a>
         </nav>
     {% block content %} <p>Welcome to HeavyProg!</p>{% endblock content %}

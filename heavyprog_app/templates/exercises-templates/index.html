@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Exercises</h2>
+<a href="{% url 'exercise-create' %}">+ Add Exercise</a>
+<ul>
+  {% for e in exercise %}
+    <li>
+      <a href="{% url 'exercise-detail' e.id %}">
+        {{ e.name }} ({{ e.muscle_group }})
+      </a>
+      
+      <a href="{% url 'exercise-update' e.id %}">Edit</a> 
+      <a href="{% url 'exercise-delete' e.id %}">Delete</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

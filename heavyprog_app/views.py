@@ -73,3 +73,56 @@ def workout_delete(request,workout_id):
 
 
 
+#--------------Exercise CRUD-----------#
+
+def exercise_index(request):
+    exercise = Exercise.objects.all()
+    return render(request,'exercises-templates/index.html',{'exercise':exercise})
+
+
+def exercise_detail(request,exercise_id):
+    exercise = Exercise.objects.get(id=exercise_id)
+    return render(request,'exercises-templates/detail.html',{'exercise' : exercise})
+
+
+def exercise_create(request):
+    if request.method =='POST':
+        name = request.POST.get('name')
+        description = request.POST.get('description')
+        muscle_group = request.POST.get('muscle_group')
+        difficulty = request.POST.get('difficulty')
+        
+        Exercise.objects.create(
+            name = name,
+            description = description,
+            muscle_group = muscle_group,
+            difficulty = difficulty,
+            created_at=date.today()
+        )
+
+        return redirect('exercise-index')
+    return render(request,'exercises-templates/create.html')
+
+
+def exercise_update(request,exercise_id):
+    exercise = Exercise.objects.get(id=exercise_id)
+
+    if request.method == 'POST':
+        exercise.name = request.POST.get('name')
+        exercise.description = request.POST.get('description')
+        exercise.muscle_group = request.POST.get('muscle_group')
+        exercise.difficulty = request.POST.get('difficulty')
+
+        exercise.save()
+
+        return redirect('exercise-detail',exercise_id = exercise.id)
+    return render(request,'exercises-templates/update.html', {'exercise' : exercise})
+
+
+def exercise_delete(request,exercise_id):
+    exercise = Exercise.objects.get(id=exercise_id)
+
+    if request.method == 'POST':
+        exercise.delete()
+        return redirect('exercise-index')
+    return render(request,'exercises-templates/delete.html',{'exercise' : exercise})

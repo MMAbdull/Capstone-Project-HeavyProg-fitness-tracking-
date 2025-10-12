@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ exercise.name }}</h2>
+<p><strong>Muscle Group:</strong> {{ exercise.muscle_group }}</p>
+<p><strong>Difficulty:</strong> {{ exercise.difficulty }}</p>
+<p><strong>Description:</strong> {{ exercise.description }}</p>
+<p><strong>Created on:</strong> {{ exercise.created_at }}</p>
+<a href="{% url 'exercise-update' exercise.id %}">Edit</a> |
+<a href="{% url 'exercise-delete' exercise.id %}">Delete</a> |
+<a href="{% url 'exercise-index' %}">Back</a>
+{% endblock %}
