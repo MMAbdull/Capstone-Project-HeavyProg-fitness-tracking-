@@ -40,7 +40,7 @@ def workout_create(request):
             notes = notes,
             completed = completed,
         )
-        return redirect('workout_index')
+        return redirect('workout-index')
     return render(request,'workout-templates/create.html')
 
 
@@ -57,14 +57,14 @@ def workout_update(request,workout_id):
         workout.notes = request.POST.get('notes')
         workout.completed = request.POST.get('completed')
         workout.save()
-        return redirect('workout_detail',workout_id=workout.id)
+        return redirect('workout-detail',workout_id=workout.id)
     return render(request,'workout-templates/update.html',{'workout':workout})
 
 
 def workout_delete(request,workout_id):
     workout = Workout.objects.get(id=workout_id, user=request.user)
     if request.method == 'POST':
-        return redirect('workout_index')
+        return redirect('workout-index')
     return render(request,'workout-templates/delete.html',{'workout':workout})
 
 

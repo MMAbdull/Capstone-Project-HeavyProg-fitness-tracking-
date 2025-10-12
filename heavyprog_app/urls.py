@@ -3,4 +3,8 @@ from . import views
 
 urlpatterns = [
     path('',views.home,name='Homepage')
+
+    #WORKOUT VIEWS
+
+
 ]
