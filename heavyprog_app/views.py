@@ -1,9 +1,16 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
-from django.contrib import messages
 from .forms import WorkoutForms
-from .models import Workout
+from .models import Workout , Exercise ,WorkoutExercises
+
+
+#------------------Home----------------#
+def home(request):
+    return render(request,'Homepage.html')
+
+
+
+
 
 
 
