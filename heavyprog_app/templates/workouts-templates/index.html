@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Workouts</h2>
+
+<a href="{% url 'workout-create' %}">+ Add New Workout</a>
+
+{% if workout %}
+    <ul>
+        {% for w in workout %}
+            <li>
+                <a href="{% url 'workout-detail' w.id %}">{{ w.name }}</a>
+                ({{ w.date }}) — {{ w.workout_type }} 
+                {% if w.completed %}✅ Completed{% else %}❌ Not Completed{% endif %}
+                <a href="{% url 'workout-detail' w.id %}">View</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No workouts found. <a href="{% url 'workout-create' %}">Create one now</a>.</p>
+{% endif %}
+{% endblock %}

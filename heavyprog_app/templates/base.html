@@ -9,11 +9,17 @@
     {% block head %}{% endblock head %}
 </head>
 <body>
+    <h1>HeavyProg</h1>
+        <nav>
+            <a href="{% url 'homepage' %}">Home</a>
+            <a href="{% url 'workout-index' %}">Workouts</a>
+            <a href="#">Exercises (soon)</a>
+            <a href="#">Workout Exercises (soon)</a>
+        </nav>
+    {% block content %} <p>Welcome to HeavyProg!</p>{% endblock content %}
 
-    {% block content %}{% endblock content %}
 
-
-    {% block footer %}{% endblock footer %}
+    {% block footer %} <p>© 2025 HeavyProg | Built with Django</p>{% endblock footer %}
 
 </body>
 </html>

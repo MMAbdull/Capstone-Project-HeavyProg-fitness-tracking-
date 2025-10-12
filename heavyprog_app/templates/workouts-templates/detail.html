@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ workout.name }}</h2>
+<p><strong>Date:</strong> {{ workout.date }}</p>
+<p><strong>Duration:</strong> {{ workout.duration }} mins</p>
+<p><strong>Type:</strong> {{ workout.workout_type }}</p>
+<p><strong>Difficulty:</strong> {{ workout.difficulty }}</p>
+<p><strong>Notes:</strong> {{ workout.notes|default:"No notes provided." }}</p>
+
+<a href="{% url 'workout-update' workout.id %}">Edit</a> |
+<a href="{% url 'workout-delete' workout.id %}">Delete</a> |
+<a href="{% url 'workout-index' %}">Back to list</a>
+{% endblock %}

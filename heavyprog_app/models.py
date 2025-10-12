@@ -1,3 +1,4 @@
+from django.core.validators import MinValueValidator
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -20,7 +21,7 @@ class Workout(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='workouts')
     name = models.CharField(max_length=150)
     date = models.DateField()
-    duration = models.IntegerField()  # minutes
+    duration = models.IntegerField(validators=[MinValueValidator(1)])  # minutes
     workout_type = models.CharField(max_length=100, choices=WORKOUT_TYPES)
     difficulty = models.CharField(max_length=100, choices=DIFFICULTY_CHOICES, default="Intermediate")
     notes = models.TextField(blank=True, null=True)
@@ -71,7 +72,7 @@ class WorkoutExercises(models.Model):
     sets = models.IntegerField()
     reps = models.IntegerField()
     weight = models.DecimalField(max_digits=6, decimal_places=2, blank=True, null=True,help_text="weight in lbs or kg")
-    notes = models.TextField(blank=True)
+    notes = models.TextField(blank=True , null=True)
     order = models.IntegerField(default=1)  
     completed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)

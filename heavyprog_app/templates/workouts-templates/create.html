@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Create New Workout</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    
+    <label>Name:</label>
+    <input type="text" name="name" required><br>
+
+    <label>Date:</label>
+    <input type="date" name="date" value="{{ today }}"required><br>
+
+    <label>Duration (minutes):</label>
+    <input type="number" name="duration" min="1" required><br>
+
+    <label>Workout Type:</label>
+    <select name="workout_type" required>
+        <option value="Cardio">Cardio</option>
+        <option value="Strength">Strength</option>
+        <option value="Flexibility">Flexibility</option>
+        <option value="Sports">Sports</option>
+        <option value="Other">Other</option>
+    </select><br>
+
+    <label>Difficulty:</label>
+    <select name="difficulty">
+        <option value="Beginner">Beginner</option>
+        <option value="Intermediate" selected>Intermediate</option>
+        <option value="Advanced">Advanced</option>
+    </select><br>
+
+    <label>Notes:</label><br>
+    <textarea name="notes"></textarea><br>
+
+
+    <label>
+        <input type="checkbox" name="completed">
+        Completed
+    </label><br>
+
+    <button type="submit">Save Workout</button>
+</form>
+
+<a href="{% url 'workout-index' %}">Back</a>
+{% endblock %}
