@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if workout_exercise %}
+    <h2>Edit Workout Exercise</h2>
+    <form method="POST" action="{% url 'workout-exercise-update' workout_exercise.id %}">
+  {% else %}
+    <h2>Create Workout Exercise</h2>
+    <form method="POST" action="{% url 'workout-exercise-create' %}">
+  {% endif %}
+    {% csrf_token %}
+    
+    <label>Workout:</label>
+    <select name="workout" required>
+      {% for workout in workouts %}
+        <option value="{{ workout.id }}" {% if workout_exercise and workout.id == workout_exercise.workout.id %}selected{% endif %}>{{ workout.name }}</option>
+      {% endfor %}
+    </select><br>
+
+    <label>Exercise:</label>
+    <select name="exercise" required>
+      {% for exercise in exercises %}
+        <option value="{{ exercise.id }}" {% if workout_exercise and exercise.id == workout_exercise.exercise.id %}selected{% endif %}>{{ exercise.name }}</option>
+      {% endfor %}
+    </select><br>
+
+    <label>Sets:</label>
+    <input type="number" name="sets" min="1" value="{{ workout_exercise.sets|default_if_none:'' }}"><br>
+
+    <label>Reps:</label>
+    <input type="number" name="reps" min="1" value="{{ workout_exercise.reps|default_if_none:'' }}"><br>
+
+    <label>Weight:</label>
+    <input type="number" step="0.01" name="weight" value="{{ workout_exercise.weight|default_if_none:'' }}"><br>
+
+    <label>Notes:</label>
+    <textarea name="notes">{{ workout_exercise.notes|default_if_none:'' }}</textarea><br>
+
+    <label>Order:</label>
+    <input type="number" name="order" min="1" value="{{ workout_exercise.order|default_if_none:'1' }}"><br>
+
+    <label>Completed:</label>
+    <input type="checkbox" name="completed" {% if workout_exercise and workout_exercise.completed %}checked{% endif %}><br><br>
+
+    <button type="submit">Save</button>
+  </form>
+  <a href="{% url 'workout-exercise-index' %}">Back to List</a>
+{% endblock %}

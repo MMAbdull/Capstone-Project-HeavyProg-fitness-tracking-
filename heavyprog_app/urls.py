@@ -31,5 +31,10 @@ urlpatterns = [
     path('workout-exercises-templates/<int:id>/delete/', views.workout_exercise_delete, name='workout-exercise-delete'),
 
 
+    # AUTHENTICATION 
+    path('registration/signup/', views.signup_view, name='signup'),
+    path('registration/login/', views.signin_view, name='login'),
+    path('logout/', views.logout_view, name='logout'),
+    
 
 ]

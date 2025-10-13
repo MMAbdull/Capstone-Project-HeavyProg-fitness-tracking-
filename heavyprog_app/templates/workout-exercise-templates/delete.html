@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Delete Workout Exercise</h2>
+<p>Are you sure you want to delete <strong>{{ workout_exercise.exercise.name }}</strong> from <strong>{{ workout_exercise.workout.name }}</strong>?</p>
+
+<form method="POST">
+  {% csrf_token %}
+  <button type="submit">Yes, Delete</button>
+</form>
+<a href="{% url 'workout-exercise-index' %}">Cancel</a>
+{% endblock %}

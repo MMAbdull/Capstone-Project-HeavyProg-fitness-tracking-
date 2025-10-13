@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Workout Exercise Details</h2>
+
+<p><strong>Workout:</strong> {{ workout_exercise.workout.name }}</p>
+<p><strong>Exercise:</strong> {{ workout_exercise.exercise.name }}</p>
+<p><strong>Sets:</strong> {{ workout_exercise.sets }}</p>
+<p><strong>Reps:</strong> {{ workout_exercise.reps }}</p>
+<p><strong>Weight:</strong> {{ workout_exercise.weight }}</p>
+<p><strong>Notes:</strong> {{ workout_exercise.notes }}</p>
+<p><strong>Order:</strong> {{ workout_exercise.order }}</p>
+<p><strong>Completed:</strong> {{ workout_exercise.completed|yesno:"✅ Yes,❌ No" }}</p>
+
+<a href="{% url 'workout-exercise-update' workout_exercise.id %}">Edit</a> |
+<a href="{% url 'workout-exercise-delete' workout_exercise.id %}">Delete</a> |
+<a href="{% url 'workout-exercise-index' %}">Back to List</a>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Workout Exercises</h2>
+<a href="{% url 'workout-exercise-create' %}">+ Add Workout Exercise</a>
+<ul>
+  {% for we in workout_exercises %}
+    <li>
+      <a href="{% url 'workout-exercise-detail' we.id %}">
+        {{ we.exercise.name }} - {{ we.workout.name }} ({{ we.sets }}x{{ we.reps }})
+      </a>
+      | <a href="{% url 'workout-exercise-update' we.id %}">Edit</a>
+      | <a href="{% url 'workout-exercise-delete' we.id %}">Delete</a>
+    </li>
+  {% empty %}
+    <li>No workout exercises added yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
