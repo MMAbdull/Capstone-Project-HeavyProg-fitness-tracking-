@@ -23,4 +23,13 @@ urlpatterns = [
 
 
 
+    #WORKOUT-EXERCISE URL'S
+    path('workout-exercises-templates/', views.workout_exercise_index, name='workout-exercise-index'),
+    path('workout-exercises-templates/create/', views.workout_exercise_create, name='workout-exercise-create'),
+    path('workout-exercises-templates/<int:id>/', views.workout_exercise_detail, name='workout-exercise-detail'),
+    path('workout-exercises-templates/<int:id>/update/', views.workout_exercise_update, name='workout-exercise-update'),
+    path('workout-exercises-templates/<int:id>/delete/', views.workout_exercise_delete, name='workout-exercise-delete'),
+
+
+
 ]

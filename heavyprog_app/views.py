@@ -126,3 +126,69 @@ def exercise_delete(request,exercise_id):
         exercise.delete()
         return redirect('exercise-index')
     return render(request,'exercises-templates/delete.html',{'exercise' : exercise})
+
+#--------------WORKOUT-Exercise CRUD-----------#
+
+def workout_exercise_index(request):
+    workout_exercises = WorkoutExercises.objects.all()
+    return render(request, 'workout-exercises-templates/index.html', {'workout_exercises': workout_exercises})
+
+def workout_exercise_detail(request, id):
+    workout_exercise = WorkoutExercises.objects.get(id=id)
+    return render(request, 'workout-exercises-templates/detail.html', {'workout_exercise': workout_exercise})
+
+def workout_exercise_create(request):
+    if request.method == 'POST':
+        workout_id = request.POST.get('workout')
+        exercise_id = request.POST.get('exercise')
+        sets = request.POST.get('sets')
+        reps = request.POST.get('reps')
+        weight = request.POST.get('weight')
+        notes = request.POST.get('notes')
+        order = request.POST.get('order', 1)
+
+        workout = Workout.objects.get(id=workout_id)
+        exercise = Exercise.objects.get(id=exercise_id)
+
+        WorkoutExercises.objects.create(
+            workout=workout,
+            exercise=exercise,
+            sets=sets,
+            reps=reps,
+            weight=weight,
+            notes=notes,
+            order=order
+        )
+        return redirect('workout-exercise-index')
+    
+    workouts = Workout.objects.all()
+    exercises = Exercise.objects.all()
+    return render(request, 'workout-exercises-templates/workout_exercise_form.html', {'workouts': workouts, 'exercises': exercises})
+
+def workout_exercise_update(request, id):
+    workout_exercise = WorkoutExercises.objects.get(id=id)
+
+    if request.method == 'POST':
+        workout_exercise.workout_id = request.POST.get('workout')
+        workout_exercise.exercise_id = request.POST.get('exercise')
+        workout_exercise.sets = request.POST.get('sets')
+        workout_exercise.reps = request.POST.get('reps')
+        workout_exercise.weight = request.POST.get('weight')
+        workout_exercise.notes = request.POST.get('notes')
+        workout_exercise.order = request.POST.get('order', 1)
+        workout_exercise.completed = 'completed' in request.POST
+        workout_exercise.save()
+        return redirect('workout-exercise-detail', id=workout_exercise.id)
+
+    workouts = Workout.objects.all()
+    exercises = Exercise.objects.all()
+    return render(request, 'workout-exercises-templates/workout_exercise_form.html', {'workout_exercise': workout_exercise, 'workouts': workouts, 'exercises': exercises})
+
+def workout_exercise_delete(request, id):
+    workout_exercise = WorkoutExercises.objects.get(id=id)
+    if request.method == 'POST':
+        workout_exercise.delete()
+        return redirect('workout_exercise_list')
+    return render(request, 'workout-exercises-templates/delete.html', {'workout_exercise': workout_exercise})
+
+
