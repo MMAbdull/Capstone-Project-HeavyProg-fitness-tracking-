@@ -10,9 +10,18 @@ from datetime import date
 
 
 #------------------Home----------------#
-@login_required
 def home(request):
-    return render(request,'Homepage.html')
+    user_workouts = Workout.objects.filter(user=request.user)
+    total_workouts = user_workouts.count()
+    completed_workouts = user_workouts.filter(completed=True).count()
+    pending_workouts = user_workouts.filter(completed=False).count()
+
+    context = {
+        'total_workouts': total_workouts,
+        'completed_workouts': completed_workouts,
+        'pending_workouts': pending_workouts,
+    }
+    return render(request, 'Homepage.html', context)
 
 #--------------WORKOUT CRUD-----------#
 @login_required

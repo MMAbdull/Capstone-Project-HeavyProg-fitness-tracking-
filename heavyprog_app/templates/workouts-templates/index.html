@@ -8,6 +8,7 @@
 {% block content %}
 <div class="page-container">
   <h1 class="page-title">Your Workouts</h1>
+  <a href="{% url 'workout-create' %}" class="btn-add-workout">+ Add Workout</a>
 
   <div class="workouts-grid">
     {% for workout in workouts %}
@@ -20,7 +21,7 @@
         <a href="{% url 'workout-detail' workout.id %}" class="btn-view">View Details</a>
       </div>
     {% empty %}
-      <p class="no-data">No workouts yet. <a href="{% url 'workout-create' %}">Add one</a>!</p>
+      <p class="no-data">No workouts yet.</p>
     {% endfor %}
   </div>
 </div>

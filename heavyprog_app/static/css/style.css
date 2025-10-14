@@ -13,201 +13,291 @@ body, html {
   display: flex;
   flex-direction: column;
 }
-body > .content-wrapper {
-    flex: 1;
+
+.content-wrapper {
+  flex: 1;
 }
 
-/* HEADER */
+
 .main-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px 30px;
-    background: rgba(10, 14, 39, 0.85);
-    border-bottom: 2px solid #00d4ff;
-    gap: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 30px;
+  background: rgba(10, 14, 39, 0.85);
+  border-bottom: 2px solid #00d4ff;
+  gap: 20px;
 }
 
 .logo img {
-    height: 60px;
+  height: 60px;
 }
 
-/* NAVIGATION - CENTERED */
+
 .main-nav {
-    display: flex;
-    gap: 25px;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 .main-nav a {
-    color: #00d4ff;
-    text-decoration: none;
-    font-weight: 600;
-    background: rgba(255, 255, 255, 0.05);
-    border: 2px solid #00d4ff;
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 10px 20px;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    font-family: 'Poppins', sans-serif;
+  color: #00d4ff;
+  text-decoration: none;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #00d4ff;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
 }
 
 .main-nav a:hover {
-    background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
-    color: #000;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.3);
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.3);
 }
 
 .main-nav a.active {
-    background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
-    color: #000;
-    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #000;
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
 }
 
-/* LOGOUT FORM - RED BUTTON */
+
 .logout-form {
-    display: inline;
+  display: inline;
 }
 
 .main-nav .logout-form button {
-    color: #fff;
-    background: rgba(255, 77, 77, 0.2);
-    border: 2px solid #ff4d4d;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 10px 20px;
-    border-radius: 12px;
-    transition: all 0.3s ease;
-    font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background: rgba(255, 77, 77, 0.2);
+  border: 2px solid #ff4d4d;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
 }
 
 .main-nav .logout-form button:hover {
-    background: #ff4d4d;
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 77, 77, 0.4);
+  background: #ff4d4d;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 77, 77, 0.4);
 }
 
-/* HOMEPAGE CONTAINER */
+
 .homepage-container {
-    text-align: center;
-    padding: 60px 20px;
-    color: #fff;
-    font-family: 'Poppins', sans-serif;
+  text-align: center;
+  padding: 60px 20px;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
 }
 
 .homepage-container h2 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    color: #00d4ff;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #00d4ff;
 }
 
 .homepage-container p {
-    font-size: 1.2rem;
-    margin-bottom: 40px;
-    color: #aaa;
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  color: #aaa;
 }
 
-/* CARDS GRID */
+
 .cards-grid {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 2px solid #ffffff;
-    border-radius: 20px;
-    padding: 40px 30px;
-    min-width: 250px;
-    text-align: center;
-    color: #fff;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+  padding: 40px 30px;
+  min-width: 250px;
+  text-align: center;
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
 }
 
 .card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-    color: #00d4ff;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #00d4ff;
 }
 
 .card p {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #fff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
 }
 
 .card:hover {
-    border-color: #00d4ff;
-    box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
-    transform: translateY(-5px);
-    background: rgba(0, 212, 255, 0.05);
+  border-color: #00d4ff;
+  box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+  transform: translateY(-5px);
+  background: rgba(0, 212, 255, 0.05);
 }
 
-/* FOOTER */
+
 .footer {
-    text-align: center;
-    padding: 20px;
-    margin-top: 20px;
-    color: #aaa;
-    font-size: 0.9rem;
-    
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+  color: #aaa;
+  font-size: 0.9rem;
 }
 
 .footer span {
-    color: #00d4ff;
-    font-weight: 700;
+  color: #00d4ff;
+  font-weight: 700;
+}
+
+
+.page-container {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #00d4ff;
+  margin-bottom: 30px;
+}
+
+.btn-add-workout {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 30px auto;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.btn-add-workout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.workouts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.workout-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ffffff;
+  border-radius: 15px;
+  padding: 30px 20px;
+  min-width: 250px;
+  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.workout-card h2 {
+  color: #00d4ff;
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.workout-card p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.workout-card a.btn-view {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.workout-card a.btn-view:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
 }
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
-    .main-header {
-        padding: 15px 20px;
-    }
+  .main-header {
+    padding: 15px 20px;
+  }
 
-    .logo img {
-        height: 45px;
-    }
+  .logo img {
+    height: 45px;
+  }
 
-    .main-nav {
-        gap: 15px;
-    }
+  .main-nav {
+    gap: 15px;
+  }
 
-    .main-nav a,
-    .main-nav .logout-form button {
-        padding: 8px 15px;
-        font-size: 0.9rem;
-    }
+  .main-nav a,
+  .main-nav .logout-form button {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
 
-    .homepage-container h2 {
-        font-size: 2rem;
-    }
+  .homepage-container h2 {
+    font-size: 2rem;
+  }
 
-    .homepage-container p {
-        font-size: 1rem;
-    }
+  .homepage-container p {
+    font-size: 1rem;
+  }
 
-    .cards-grid {
-        flex-direction: column;
-        gap: 20px;
-        align-items: center;
-    }
+  .cards-grid {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+  }
 
-    .card {
-        min-width: 200px;
-        padding: 30px 20px;
-    }
+  .card {
+    min-width: 200px;
+    padding: 30px 20px;
+  }
+
+  .page-container {
+    padding: 20px 15px;
+  }
+
+  .btn-add-workout {
+    width: 100%;
+    margin-bottom: 20px;
+  }
 }
