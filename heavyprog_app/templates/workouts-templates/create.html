@@ -1,47 +1,59 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Workout{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
 
 {% block content %}
-<h2>Create New Workout</h2>
-
-<form method="POST">
-    {% csrf_token %}
+<div class="workout-card">
     
-    <label>Name:</label>
-    <input type="text" name="name" required><br>
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="name-input">
+            <label for="name">Workout Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
 
-    <label>Date:</label>
-    <input type="date" name="date" value="{{ today }}"required><br>
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Duration (min)</th>
+                    <th>Type</th>
+                    <th>Difficulty</th>
+                    <th>Notes</th>
+                    <th>Completed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="date" name="date" required></td>
+                    <td><input type="number" name="duration" min="1" required></td>
+                    <td>
+                        <select name="workout_type" required>
+                            {% for key, value in WORKOUT_TYPES %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td>
+                        <select name="difficulty" required>
+                            {% for key, value in DIFFICULTY_CHOICES %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td><textarea name="notes"></textarea></td>
+                    <td class="checkbox-cell"><input type="checkbox" name="completed"></td>
+                </tr>
+            </tbody>
+        </table>
 
-    <label>Duration (minutes):</label>
-    <input type="number" name="duration" min="1" required><br>
-
-    <label>Workout Type:</label>
-    <select name="workout_type" required>
-        <option value="Cardio">Cardio</option>
-        <option value="Strength">Strength</option>
-        <option value="Flexibility">Flexibility</option>
-        <option value="Sports">Sports</option>
-        <option value="Other">Other</option>
-    </select><br>
-
-    <label>Difficulty:</label>
-    <select name="difficulty">
-        <option value="Beginner">Beginner</option>
-        <option value="Intermediate" selected>Intermediate</option>
-        <option value="Advanced">Advanced</option>
-    </select><br>
-
-    <label>Notes:</label><br>
-    <textarea name="notes"></textarea><br>
-
-
-    <label>
-        <input type="checkbox" name="completed">
-        Completed
-    </label><br>
-
-    <button type="submit">Save Workout</button>
-</form>
-
-<a href="{% url 'workout-index' %}">Back</a>
+        <button type="submit">Create</button>
+    </form>
+</div>
 {% endblock %}

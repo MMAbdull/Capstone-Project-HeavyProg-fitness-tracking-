@@ -1,12 +1,29 @@
-{% extends "base.html" %}
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home - HeavyProg{% endblock title %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock head %}
 
-{% block heaad %}
-
-{% block title %}HeavyProg Homepage{% endblock title %}
-
-{% endblock heaad %}
 
 {% block content %}
- <h1>Welcome to Gym Tracker</h1>
- <p>Track your workouts and stay fit!</p>
+<div class="homepage-container">
+    <h2>Welcome to HeavyProg</h2>
+    <p>Track your workouts, manage exercises, and plan your progress all in one place.</p>
+
+    <div class="cards-grid">
+        <div class="card">
+            <h3>Total Workouts</h3>
+            <p>{{ total_workouts }}</p>
+        </div>
+        <div class="card">
+            <h3>Completed Workouts</h3>
+            <p>{{ completed_workouts }}</p>
+        </div>
+        <div class="card">
+            <h3>Pending Workouts</h3>
+            <p>{{ pending_workouts }}</p>
+        </div>
+    </div>
+</div>
 {% endblock content %}

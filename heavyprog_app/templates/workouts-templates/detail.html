@@ -1,14 +1,34 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ workout.name }} | HeavyProg{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
 
 {% block content %}
-<h2>{{ workout.name }}</h2>
-<p><strong>Date:</strong> {{ workout.date }}</p>
-<p><strong>Duration:</strong> {{ workout.duration }} mins</p>
-<p><strong>Type:</strong> {{ workout.workout_type }}</p>
-<p><strong>Difficulty:</strong> {{ workout.difficulty }}</p>
-<p><strong>Notes:</strong> {{ workout.notes|default:"No notes provided." }}</p>
+<div class="page-container">
+  <div class="workout-detail-card">
+    <h1>{{ workout.name }}</h1>
+    <p><strong>Type:</strong> {{ workout.get_workout_type_display }}</p>
+    <p><strong>Difficulty:</strong> {{ workout.get_difficulty_display }}</p>
+    <p><strong>Date:</strong> {{ workout.date }}</p>
+    <p><strong>Duration:</strong> {{ workout.duration }} minutes</p>
+    {% if workout.notes %}
+      <div class="notes">
+        <h3>Notes</h3>
+        <p>{{ workout.notes }}</p>
+      </div>
+    {% endif %}
+    <p><strong>Status:</strong> 
+      {% if workout.completed %}<span class="status done">Completed</span>
+      {% else %}<span class="status pending">In Progress</span>{% endif %}
+    </p>
 
-<a href="{% url 'workout-update' workout.id %}">Edit</a> |
-<a href="{% url 'workout-delete' workout.id %}">Delete</a> |
-<a href="{% url 'workout-index' %}">Back to list</a>
+    <div class="actions">
+      <a href="{% url 'workout-update' workout.id %}" class="btn-edit">Edit</a>
+      <a href="{% url 'workout-delete' workout.id %}" class="btn-delete">Delete</a>
+      <a href="{% url 'workout-index' %}" class="btn-back">Back to List</a>
+    </div>
+  </div>
+</div>
 {% endblock %}

@@ -1,13 +1,19 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block title %}Delete Workout | HeavyProg{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
 
 {% block content %}
-<h2>Delete Workout</h2>
-<p>Are you sure you want to delete <strong>{{ workout.name }}</strong>?</p>
-
-<form method="POST">
-    {% csrf_token %}
-    <button type="submit">Yes, delete</button>
-</form>
-
-<a href="{% url 'workout-detail' workout.id %}">Cancel</a>
+<div class="page-container">
+  <div class="workout-form-card delete-confirm">
+    <h2>Are you sure you want to delete "<span>{{ workout.name }}</span>"?</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn-delete">Yes, Delete</button>
+      <a href="{% url 'workout-index' %}" class="btn-back">Cancel</a>
+    </form>
+  </div>
+</div>
 {% endblock %}

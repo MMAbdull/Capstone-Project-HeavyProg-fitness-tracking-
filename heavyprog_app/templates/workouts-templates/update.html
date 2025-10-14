@@ -1,46 +1,19 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ title }} | HeavyProg{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
 
 {% block content %}
-<h2>Edit Workout</h2>
-
-<form method="POST">
-    {% csrf_token %}
-    <label>Name:</label>
-    <input type="text" name="name" value="{{ workout.name }}" required><br>
-
-    <label>Date:</label>
-    <input type="date" name="date" value="{{ workout.date }}" readonly><br>
-
-    <label>Duration (minutes):</label>
-    <input type="number" name="duration" value="{{ workout.duration }}" required><br>
-
-    <label>Workout Type:</label>
-    <select name="workout_type" required>
-        <option value="Cardio" {% if workout.workout_type == "Cardio" %}selected{% endif %}>Cardio</option>
-        <option value="Strength" {% if workout.workout_type == "Strength" %}selected{% endif %}>Strength</option>
-        <option value="Flexibility" {% if workout.workout_type == "Flexibility" %}selected{% endif %}>Flexibility</option>
-        <option value="Sports" {% if workout.workout_type == "Sports" %}selected{% endif %}>Sports</option>
-        <option value="Other" {% if workout.workout_type == "Other" %}selected{% endif %}>Other</option>
-    </select><br>
-
-    <label>Difficulty:</label>
-    <select name="difficulty">
-        <option value="Beginner" {% if workout.difficulty == "Beginner" %}selected{% endif %}>Beginner</option>
-        <option value="Intermediate" {% if workout.difficulty == "Intermediate" %}selected{% endif %}>Intermediate</option>
-        <option value="Advanced" {% if workout.difficulty == "Advanced" %}selected{% endif %}>Advanced</option>
-    </select><br>
-
-    <label>Notes:</label><br>
-    <textarea name="notes">{{ workout.notes }}</textarea><br>
-
-    <label>
-        <input type="checkbox" name="completed" {% if workout.completed %}checked{% endif %}>
-        Completed
-    </label><br>
-    
-
-    <button type="submit">Update Workout</button>
-</form>
-
-<a href="{% url 'workout-detail' workout.id %}">Cancel</a>
+<div class="page-container">
+  <div class="workout-form-card">
+    <h1>{{ title }}</h1>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-submit">Save</button>
+    </form>
+  </div>
+</div>
 {% endblock %}

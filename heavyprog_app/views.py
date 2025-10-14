@@ -17,8 +17,8 @@ def home(request):
 #--------------WORKOUT CRUD-----------#
 @login_required
 def workout_index(request):
-    workout = Workout.objects.filter(user=request.user)
-    return render(request, 'workouts-templates/index.html', {'workout': workout})
+    workouts = Workout.objects.filter(user=request.user)
+    return render(request, 'workouts-templates/index.html', {'workouts': workouts})
 
 @login_required
 def workout_detail(request,workout_id):
@@ -37,17 +37,23 @@ def workout_create(request):
         completed = request.POST.get('completed') == 'on'
 
         Workout.objects.create(
-            user = request.user,
-            name = name,
-            date = date_input,
-            duration = duration,
-            workout_type = workout_type,
-            difficulty = difficulty,
-            notes = notes,
-            completed = completed
+            user=request.user,
+            name=name,
+            date=date_input,
+            duration=duration,
+            workout_type=workout_type,
+            difficulty=difficulty,
+            notes=notes,
+            completed=completed
         )
         return redirect('workout-index')
-    return render(request,'workouts-templates/create.html',{'today': date.today().isoformat()})
+    
+    context = {
+        'today': date.today().isoformat(),
+        'WORKOUT_TYPES': Workout.WORKOUT_TYPES,
+        'DIFFICULTY_CHOICES': Workout.DIFFICULTY_CHOICES,
+    }
+    return render(request, 'workouts-templates/create.html', context)
 
 
 @login_required

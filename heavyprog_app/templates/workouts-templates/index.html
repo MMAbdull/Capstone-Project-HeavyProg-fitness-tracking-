@@ -1,22 +1,27 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block title %}Workouts | HeavyProg{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
 
 {% block content %}
-<h2>My Workouts</h2>
+<div class="page-container">
+  <h1 class="page-title">Your Workouts</h1>
 
-<a href="{% url 'workout-create' %}">+ Add New Workout</a>
-
-{% if workout %}
-    <ul>
-        {% for w in workout %}
-            <li>
-                <a href="{% url 'workout-detail' w.id %}">{{ w.name }}</a>
-                ({{ w.date }}) — {{ w.workout_type }} 
-                {% if w.completed %}✅ Completed{% else %}❌ Not Completed{% endif %}
-                <a href="{% url 'workout-detail' w.id %}">View</a>
-            </li>
-        {% endfor %}
-    </ul>
-{% else %}
-    <p>No workouts found. <a href="{% url 'workout-create' %}">Create one now</a>.</p>
-{% endif %}
+  <div class="workouts-grid">
+    {% for workout in workouts %}
+      <div class="workout-card">
+        <h2>{{ workout.name }}</h2>
+        <p><strong>Type:</strong> {{ workout.get_workout_type_display }}</p>
+        <p><strong>Difficulty:</strong> {{ workout.get_difficulty_display }}</p>
+        <p><strong>Date:</strong> {{ workout.date }}</p>
+        <p><strong>Duration:</strong> {{ workout.duration }} min</p>
+        <a href="{% url 'workout-detail' workout.id %}" class="btn-view">View Details</a>
+      </div>
+    {% empty %}
+      <p class="no-data">No workouts yet. <a href="{% url 'workout-create' %}">Add one</a>!</p>
+    {% endfor %}
+  </div>
+</div>
 {% endblock %}
