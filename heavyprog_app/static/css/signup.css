@@ -35,6 +35,15 @@ body {
   gap: 30px;
 }
 
+img {
+  max-width: 100px;
+  padding: 0 0 30px 20px;
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
 .login-card h2 {
   font-size: 40px;
   color: #fff;
@@ -143,7 +152,7 @@ button:hover {
   }
 
   .login-card h2 {
-    font-size: 1.5rem;
+    font-size: 24px;
   }
 
   .form-group input {
@@ -152,5 +161,9 @@ button:hover {
 
   button {
     font-size: 18px;
+  }
+
+  img {
+  max-width: 100px;
   }
 }
