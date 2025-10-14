@@ -1,11 +1,57 @@
-{% extends 'base.html' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Into HeavyProg</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+  <div class="container">
+    
 
-{% block content %}
-<h2>Sign In</h2>
-<form method="POST">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Login</button>
+<div class="left-section">
+  <h1 class="logo">
+    <span class="first">H</span><span class="sec">eavy<span>
+    <span class="first">P</span><span class="sec">rog<span>
+  </h1>
+
+    <div class="text-changer">
+        <p class="intro-text">A place where you can : </p>
+        <div class="ending-text">
+            <span class="dynamic">elevate your fitness</span>
+            <span class="dynamic">transform</span>
+            <span class="dynamic">achieve your healthy goals</span>
+            <span class="dynamic">build your strength</span>
+            <span class="dynamic">unleash your potential</span>
+        </div>
+    </div>
+</div>
+
+
+
+      <div class="login-card">
+        <h2>Log into HeavyProg</h2>
+        <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+        <input type="text" name="username" placeholder="Username" required>
+        </div>
+      <div class="form-group">
+        <input type="password" name="password" placeholder="Password" required>
+    </div>
+  <button type="submit">Login</button>
 </form>
-<p>Don't have an account? <a href="{% url 'signup' %}">Sign Up here</a>.</p>
-{% endblock %}
+<p class="signup-link">
+    Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>.
+</p>
+
+
+        <p class="footer">&copy; 2025 <span>HeavyProg</span></p>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

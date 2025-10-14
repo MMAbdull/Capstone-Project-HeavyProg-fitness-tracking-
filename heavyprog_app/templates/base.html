@@ -10,7 +10,7 @@
 </head>
 <body>
     <h1>HeavyProg</h1>
-    {% if user.is_authenticated or not request.path|slice:":10" == '/registration' %}
+    
         <nav>
             <a href="{% url 'homepage' %}">Home</a>
             <a href="{% url 'workout-index' %}">Workouts</a>
@@ -22,11 +22,11 @@
             <button type="submit">Logout</button>
             </form>
             {% else %}
-            <a href="{% url 'login' %}">Sign In</a>
+            <a href="{% url 'login' %}">login</a>
             <a href="{% url 'signup' %}">Sign Up</a>
             {% endif %}
         </nav>
-        {% endif %}
+       
     {% block content %} <p>Welcome to HeavyProg!</p>{% endblock content %}
 
 
