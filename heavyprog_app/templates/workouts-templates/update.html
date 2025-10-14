@@ -1,19 +1,60 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}{{ title }} | HeavyProg{% endblock %}
+{% block title %}Update {{ workout.name }} | HeavyProg{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{% static 'css/workouts.css' %}">
 {% endblock %}
 
 {% block content %}
-<div class="page-container">
-  <div class="workout-form-card">
-    <h1>{{ title }}</h1>
+<div class="workout-card">
+    <h2>Update Workout</h2>
     <form method="POST">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="btn-submit">Save</button>
+        {% csrf_token %}
+        
+        <div class="name-input">
+            <label for="name">Workout Name</label>
+            <input type="text" id="name" name="name" value="{{ workout.name }}" required>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Duration (min)</th>
+                    <th>Type</th>
+                    <th>Difficulty</th>
+                    <th>Notes</th>
+                    <th>Completed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="date" id="date" name="date" value="{{ workout.date }}" required></td>
+                    <td><input type="number" id="duration" name="duration" value="{{ workout.duration }}" min="1" required></td>
+                    <td>
+                        <select id="workout_type" name="workout_type" required>
+                            {% for key, value in WORKOUT_TYPES %}
+                                <option value="{{ key }}" {% if workout.workout_type == key %}selected{% endif %}>{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td>
+                        <select id="difficulty" name="difficulty" required>
+                            {% for key, value in DIFFICULTY_CHOICES %}
+                                <option value="{{ key }}" {% if workout.difficulty == key %}selected{% endif %}>{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td><textarea id="notes" name="notes">{{ workout.notes }}</textarea></td>
+                    <td class="checkbox-cell"><input type="checkbox" id="completed" name="completed" {% if workout.completed %}checked{% endif %}></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="form-actions">
+            <button type="submit">Update</button>
+            <a href="{% url 'workout-detail' workout.id %}" class="btn-cancel">Cancel</a>
+        </div>
     </form>
-  </div>
 </div>
 {% endblock %}

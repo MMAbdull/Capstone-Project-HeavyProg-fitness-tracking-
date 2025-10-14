@@ -1,4 +1,7 @@
-/* WORKOUT CARD FORM */
+/* ==========================
+   WORKOUTS.CSS
+========================== */
+
 .workout-card {
   background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(10px);
@@ -17,6 +20,7 @@
   text-align: center;
 }
 
+/* --- FORM INPUTS --- */
 .name-input {
   margin-bottom: 40px;
 }
@@ -30,7 +34,9 @@
   letter-spacing: 0.5px;
 }
 
-.name-input input {
+.name-input input,
+.name-input select,
+.name-input textarea {
   width: 100%;
   padding: 12px 15px;
   border: 2px solid #ffffff;
@@ -42,14 +48,27 @@
   transition: all 0.3s ease;
 }
 
-.name-input input:focus {
+.name-input input:focus,
+.name-input select:focus,
+.name-input textarea:focus {
   outline: none;
   border-color: #00d4ff;
   background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
 }
 
-/* TABLE STYLES */
+td input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #00d4ff;
+}
+
+.checkbox-cell {
+  text-align: center;
+}
+
+/* --- TABLE --- */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -80,7 +99,6 @@ tbody tr:hover {
   background: rgba(0, 212, 255, 0.05);
 }
 
-/* INPUT STYLES IN TABLE */
 td input,
 td select,
 td textarea {
@@ -89,7 +107,7 @@ td textarea {
   border: 2px solid #ffffff;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  color: #0099ff;
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   transition: all 0.3s ease;
@@ -101,42 +119,7 @@ td textarea::placeholder {
   opacity: 0.6;
 }
 
-td input:focus,
-td select:focus,
-td textarea:focus {
-  outline: none;
-  border-color: #00d4ff;
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
-}
-
-/* SELECT DROPDOWN FIX */
-td select {
-  color: #fff;
-}
-
-td select option {
-  background: #1a2a4e;
-  color: #fff;
-}
-
-td textarea {
-  resize: vertical;
-  min-height: 50px;
-}
-
-td input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  accent-color: #00d4ff;
-}
-
-.checkbox-cell {
-  text-align: center;
-}
-
-/* BUTTON */
+/* --- BUTTONS --- */
 button[type="submit"] {
   width: 100%;
   padding: 15px;
@@ -157,9 +140,130 @@ button[type="submit"]:hover {
   box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
 }
 
-/* RESPONSIVE */
+/* --- DETAIL VIEW --- */
+.workout-detail-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 2px solid #ffffff;
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 700px;
+  margin: 50px auto;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.1);
+}
+
+.workout-detail-card h1 {
+  color: #00d4ff;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.workout-detail-card p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.notes {
+  background: rgba(0, 212, 255, 0.05);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.notes h3 {
+  color: #00d4ff;
+  margin-bottom: 10px;
+}
+
+.status.done {
+  color: #00ff6a;
+  font-weight: 700;
+}
+
+.status.pending {
+  color: #ffcc00;
+  font-weight: 700;
+}
+
+/* --- ACTION BUTTONS --- */
+.actions {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.actions a {
+  display: inline-block;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-edit {
+  background: #00d4ff;
+  color: #000;
+}
+
+.btn-edit:hover {
+  box-shadow: 0 0 15px #00d4ff;
+  transform: translateY(-2px);
+}
+
+.btn-delete {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  box-shadow: 0 0 15px #ff4d4d;
+  transform: translateY(-2px);
+}
+
+.btn-back {
+  background: #aaa;
+  color: #000;
+}
+
+.btn-back:hover {
+  box-shadow: 0 0 15px #ccc;
+  transform: translateY(-2px);
+}
+
+.btn-cancel {
+  margin-top: 40px;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff7f7f 0%, #ff0000 100%);
+  color: #000;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none; 
+  display: block;
+}
+
+.btn-cancel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+}
+
+
+/* --- RESPONSIVE --- */
 @media (max-width: 768px) {
-  .workout-card {
+  .workout-card,
+  .workout-detail-card {
     padding: 20px;
     margin: 20px auto;
   }
@@ -173,9 +277,18 @@ button[type="submit"]:hover {
     font-size: 1.5rem;
   }
 
+  .workout-detail-card h1 {
+    font-size: 1.8rem;
+  }
+
   td input,
   td select,
   td textarea {
     font-size: 0.85rem;
+  }
+
+  .actions a {
+    padding: 10px 18px;
+    font-size: 0.9rem;
   }
 }

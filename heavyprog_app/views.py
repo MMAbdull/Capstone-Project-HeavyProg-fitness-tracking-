@@ -66,21 +66,26 @@ def workout_create(request):
 
 
 @login_required
-def workout_update(request,workout_id):
-    workout = Workout.objects.get(id=workout_id,user=request.user)
+def workout_update(request, workout_id):
+    workout = Workout.objects.get(id=workout_id, user=request.user)
 
     if request.method == 'POST':
         workout.name = request.POST.get('name')
-        #workout.date = request.POST.get('date')
+        workout.date = request.POST.get('date')
         workout.duration = request.POST.get('duration')
         workout.workout_type = request.POST.get('workout_type')
         workout.difficulty = request.POST.get('difficulty')
         workout.notes = request.POST.get('notes')
         workout.completed = request.POST.get('completed') == 'on'
         workout.save()
-        return redirect('workout-detail',workout_id=workout.id)
-    return render(request,'workouts-templates/update.html',{'workout':workout})
+        return redirect('workout-detail', workout_id=workout.id)
 
+    context = {
+        'workout': workout,
+        'WORKOUT_TYPES': Workout.WORKOUT_TYPES,      
+        'DIFFICULTY_CHOICES': Workout.DIFFICULTY_CHOICES,  
+    }
+    return render(request, 'workouts-templates/update.html', context)
 @login_required
 def workout_delete(request,workout_id):
     workout = Workout.objects.get(id=workout_id, user=request.user)
