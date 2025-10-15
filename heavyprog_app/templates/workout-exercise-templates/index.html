@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Workout Exercises | HeavyProg{% endblock %}
+{% block title %}Workout & Exercises | HeavyProg{% endblock %}
 
 {% block head %}
 <link rel="stylesheet" href="{% static 'css/style.css' %}">
@@ -9,7 +9,7 @@
 
 {% block content %}
 <div class="page-container">
-  <h1 class="page-title">Your Workout Exercises</h1>
+  <h1 class="page-title">Your Workout & Exercises</h1>
   <a href="{% url 'workout-exercise-create' %}" class="btn-add-workout">+ Add Workout Exercise</a>
 
   <div class="workouts-grid">

@@ -45,7 +45,7 @@
   padding: 12px 15px;
   border: 2px solid #ffffff;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(4, 41, 66, 0.6);
   color: #fff;
   font-family: 'Poppins', sans-serif;
   font-size: 1rem;
@@ -57,7 +57,7 @@
 .name-input textarea:focus {
   outline: none;
   border-color: #00d4ff;
-  background: rgba(255, 255, 255, 0.12);
+background: rgba(4, 41, 66, 0.8);
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
 }
 
@@ -111,8 +111,8 @@ td textarea {
   padding: 10px;
   border: 2px solid #ffffff;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #0099ff;
+  background: rgba(4, 41, 66, 0.6);
+  color: #ffffff;
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   transition: all 0.3s ease;

@@ -70,11 +70,9 @@
         </table>
 
         <button type="submit">{% if workout_exercise %}Update{% else %}Create{% endif %}</button>
-        {% if workout_exercise %}
-            <a href="{% url 'workout-exercise-detail' workout_exercise.id %}" class="btn-cancel">Cancel</a>
-        {% else %}
-            <a href="{% url 'workout-exercise-index' %}" class="btn-cancel">Cancel</a>
-        {% endif %}
+        <a href="{% url 'workout-exercise-detail' workout_exercise.id %}" class="btn-cancel">Discard Update</a>
+     
+            
     </form>
 </div>
 {% endblock %}
