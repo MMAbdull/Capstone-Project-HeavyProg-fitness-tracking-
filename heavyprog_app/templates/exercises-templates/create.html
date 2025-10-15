@@ -1,30 +1,53 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Create Exercise{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/exercises.css' %}">
+{% endblock %}
+
 {% block content %}
-<h2>Create Exercise</h2>
-<form method="POST">
-    {% csrf_token %}
-    <label>Name:</label>
-    <input type="text" name="name" required><br>
+<div class="exercise-card">
+    <form method="POST">
+        {% csrf_token %}
 
-    <label>Description:</label>
-    <textarea name="description"></textarea><br>
+        <div class="name-input">
+            <label for="name">Exercise Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
 
-    <label>Muscle Group:</label>
-    <select name="muscle_group" required>
-        <option value="Chest">Chest</option>
-        <option value="Back">Back</option>
-        <option value="Legs">Legs</option>
-        <option value="Arms">Arms</option>
-        <option value="Core">Core</option>
-    </select><br>
+        <table>
+            <thead>
+                <tr>
+                    <th>Muscle Group</th>
+                    <th>Difficulty</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <select name="muscle_group" required>
+                            {% for key, value in MUSCLE_GROUP %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td>
+                        <select name="difficulty" required>
+                            {% for key, value in DIFFICULTY_CHOICES %}
+                                <option value="{{ key }}">{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </td>
+                    <td><textarea name="description"></textarea></td>
+                </tr>
+            </tbody>
+        </table>
 
-    <label>Difficulty:</label>
-    <select name="difficulty" required>
-        <option value="Beginner">Beginner</option>
-        <option value="Intermediate">Intermediate</option>
-        <option value="Advanced">Advanced</option>
-    </select><br>
-
-    <button type="submit">Create</button>
-</form>
+        <button type="submit">Create</button>
+        <a href="{% url 'exercise-index' %}" class="btn-cancel">Cancel</a>
+    </form>
+</div>
 {% endblock %}

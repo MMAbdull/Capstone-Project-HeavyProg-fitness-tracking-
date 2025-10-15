@@ -100,36 +100,45 @@ def workout_delete(request,workout_id):
 #--------------Exercise CRUD-----------#
 @login_required
 def exercise_index(request):
-    exercise = Exercise.objects.all()
-    return render(request,'exercises-templates/index.html',{'exercise':exercise})
+    exercises = Exercise.objects.all()
+    return render(request,'exercises-templates/index.html',{'exercises':exercises})
 
 @login_required
 def exercise_detail(request,exercise_id):
     exercise = Exercise.objects.get(id=exercise_id)
     return render(request,'exercises-templates/detail.html',{'exercise' : exercise})
 
-@login_required
 def exercise_create(request):
-    if request.method =='POST':
+    MUSCLE_GROUP = Exercise.MUSCLE_GROUP
+    DIFFICULTY_CHOICES = Exercise.DIFFICULTY_CHOICES
+
+    if request.method == 'POST':
         name = request.POST.get('name')
         description = request.POST.get('description')
         muscle_group = request.POST.get('muscle_group')
         difficulty = request.POST.get('difficulty')
-        
+
         Exercise.objects.create(
-            name = name,
-            description = description,
-            muscle_group = muscle_group,
-            difficulty = difficulty,
+            name=name,
+            description=description,
+            muscle_group=muscle_group,
+            difficulty=difficulty,
             created_at=date.today()
         )
 
         return redirect('exercise-index')
-    return render(request,'exercises-templates/create.html')
+
+    context = {
+        'MUSCLE_GROUP': MUSCLE_GROUP,
+        'DIFFICULTY_CHOICES': DIFFICULTY_CHOICES,
+    }
+    return render(request, 'exercises-templates/create.html', context)
 
 @login_required
 def exercise_update(request,exercise_id):
     exercise = Exercise.objects.get(id=exercise_id)
+    MUSCLE_GROUP = Exercise.MUSCLE_GROUP
+    DIFFICULTY_CHOICES = Exercise.DIFFICULTY_CHOICES
 
     if request.method == 'POST':
         exercise.name = request.POST.get('name')
@@ -140,7 +149,12 @@ def exercise_update(request,exercise_id):
         exercise.save()
 
         return redirect('exercise-detail',exercise_id = exercise.id)
-    return render(request,'exercises-templates/update.html', {'exercise' : exercise})
+    context = {
+        'exercise': exercise,
+        'MUSCLE_GROUP': MUSCLE_GROUP,
+        'DIFFICULTY_CHOICES': DIFFICULTY_CHOICES,
+    }
+    return render(request,'exercises-templates/update.html', context)
 
 @login_required
 def exercise_delete(request,exercise_id):

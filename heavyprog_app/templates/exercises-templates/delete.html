@@ -1,11 +1,21 @@
 {% extends 'base.html' %}
-{% block content %}
-<h2>Delete Exercise</h2>
-<p>Are you sure you want to delete "{{ exercise.name }}"?</p>
+{% load static %}
+{% block title %}Delete Exercise | HeavyProg{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/exercises.css' %}">
+{% endblock %}
 
-<form method="POST">
-    {% csrf_token %}
-    <button type="submit">Yes, delete</button>
-    <a href="{% url 'exercise-index' %}">Cancel</a>
-</form>
+{% block content %}
+<div class="page-container">
+  <div class="exercise-card">
+    <h2>Delete Exercise</h2>
+   <p>Do you really want to delete the exercise <strong class = "warning-color">{{ exercise.name }}</strong>? This action cannot be undone.</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn-delete">Yes, delete</button>
+      <a href="{% url 'exercise-detail' exercise.id %}" class="btn-cancel">Cancel</a>
+    </form>
+  </div>
+</div>
 {% endblock %}

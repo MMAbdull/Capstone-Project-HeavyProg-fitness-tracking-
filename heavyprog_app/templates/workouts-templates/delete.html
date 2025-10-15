@@ -9,7 +9,7 @@
 <div class="page-container">
   <div class="workout-card">
     <h2>Are you sure?</h2>
-    <p>Do you really want to delete the workout <strong>{{ workout.name }}</strong>? This action cannot be undone.</p>
+    <p>Do you really want to delete the workout <strong class = "warning-color">{{ workout.name }}</strong>? This action cannot be undone.</p>
     <form method="POST">
       {% csrf_token %}
       <button type="submit" class="btn-delete">Yes, Delete</button>
