@@ -12,7 +12,7 @@ HeavyProg is a personal workout and exercise tracking application built with Dja
 - **Planning Materials:**  
 
 ## ERD:
-![HeavyProg ERD](ScreenShots\db.png)
+![HeavyProg ERD](ScreenShots/db.png)
 
 
 ### User Stories
@@ -35,8 +35,8 @@ HeavyProg is a personal workout and exercise tracking application built with Dja
 ---
 
 ## Screenshots / GIFs
-- ![Home Page Screenshot](ScreenShots\HomePage.png)  
-- ![Workout Detail Screenshot](ScreenShots\Details.png)  
+- ![Home Page Screenshot](ScreenShots/HomePage.png)  
+- ![Workout Detail Screenshot](ScreenShots/Details.png)  
 
 ---
 
