@@ -1,6 +1,6 @@
 # HeavyProg - Workout & Exercise Tracker
 
-![HeavyProg Logo](Projects\Capstone-Project\HeavyProg\heavyprog_app\static\Images\heavyProg-Main-logo.png)
+![HeavyProg Logo](heavyprog_app/static/Images/heavyProg-Main-logo.png)
 
 ## App Description
 HeavyProg is a personal workout and exercise tracking application built with Django. It allows users to create workouts, add exercises, track sets, reps, and weight, mark workouts as completed, and manage all workout-related data. The app was built to help fitness enthusiasts organize their workouts efficiently and track progress over time.
