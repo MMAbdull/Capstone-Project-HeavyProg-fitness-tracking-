@@ -168,7 +168,7 @@ def exercise_delete(request,exercise_id):
 #--------------WORKOUT-EXERCISES CRUD-----------#
 @login_required
 def workout_exercise_index(request):
-    workout_exercises = WorkoutExercises.objects.all()
+    workout_exercises = WorkoutExercises.objects.filter(workout__user=request.user)
     return render(request, 'workout-exercise-templates/index.html', {'workout_exercises': workout_exercises})
 @login_required
 def workout_exercise_detail(request, id):
@@ -185,7 +185,7 @@ def workout_exercise_create(request):
         notes = request.POST.get('notes')
         order = request.POST.get('order', 1)
 
-        workout = Workout.objects.get(id=workout_id)
+        workout = Workout.objects.get(id=workout_id, user=request.user)  
         exercise = Exercise.objects.get(id=exercise_id)
 
         WorkoutExercises.objects.create(
@@ -199,15 +199,17 @@ def workout_exercise_create(request):
         )
         return redirect('workout-exercise-index')
     
-    workouts = Workout.objects.all()
+    workouts = Workout.objects.filter(user=request.user)  
     exercises = Exercise.objects.all()
     return render(request, 'workout-exercise-templates/workout_exercise_form.html', {'workouts': workouts, 'exercises': exercises})
+
 @login_required
 def workout_exercise_update(request, id):
     workout_exercise = WorkoutExercises.objects.get(id=id)
 
     if request.method == 'POST':
-        workout_exercise.workout_id = request.POST.get('workout')
+        workout_id = request.POST.get('workout')
+        workout_exercise.workout = Workout.objects.get(id=workout_id, user=request.user)
         workout_exercise.exercise_id = request.POST.get('exercise')
         workout_exercise.sets = request.POST.get('sets')
         workout_exercise.reps = request.POST.get('reps')
@@ -218,9 +220,10 @@ def workout_exercise_update(request, id):
         workout_exercise.save()
         return redirect('workout-exercise-detail', id=workout_exercise.id)
 
-    workouts = Workout.objects.all()
+    workouts = Workout.objects.filter(user=request.user)  
     exercises = Exercise.objects.all()
     return render(request, 'workout-exercise-templates/workout_exercise_form.html', {'workout_exercise': workout_exercise, 'workouts': workouts, 'exercises': exercises})
+
 @login_required
 def workout_exercise_delete(request, id):
     workout_exercise = WorkoutExercises.objects.get(id=id)

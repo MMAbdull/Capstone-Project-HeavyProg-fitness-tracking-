@@ -1,18 +1,43 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Workout Exercises | HeavyProg{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% endblock %}
+
 {% block content %}
-<h2>All Workout Exercises</h2>
-<a href="{% url 'workout-exercise-create' %}">+ Add Workout Exercise</a>
-<ul>
-  {% for we in workout_exercises %}
-    <li>
-      <a href="{% url 'workout-exercise-detail' we.id %}">
-        {{ we.exercise.name }} - {{ we.workout.name }} ({{ we.sets }}x{{ we.reps }})
-      </a>
-      | <a href="{% url 'workout-exercise-update' we.id %}">Edit</a>
-      | <a href="{% url 'workout-exercise-delete' we.id %}">Delete</a>
-    </li>
-  {% empty %}
-    <li>No workout exercises added yet.</li>
-  {% endfor %}
-</ul>
+<div class="page-container">
+  <h1 class="page-title">Your Workout Exercises</h1>
+  <a href="{% url 'workout-exercise-create' %}" class="btn-add-workout">+ Add Workout Exercise</a>
+
+  <div class="workouts-grid">
+    {% for we in workout_exercises %}
+      <div class="workout-card">
+        <h2>{{ we.exercise.name }}</h2>
+        <p><strong>Workout:</strong> {{ we.workout.name }}</p>
+        <p><strong>Muscle Group:</strong> {{ we.exercise.get_muscle_group_display }}</p>
+        <p><strong>Difficulty:</strong> {{ we.exercise.get_difficulty_display }}</p>
+        <p><strong>Sets / Reps:</strong> {{ we.sets }} / {{ we.reps }}</p>
+        <p><strong>Weight:</strong> {{ we.weight }} kg</p>
+        <p><strong>Order:</strong> {{ we.order }}</p>
+        <p><strong>Status:</strong>
+          {% if we.completed %}
+            <span class="status done">Completed</span>
+          {% else %}
+            <span class="status pending">In Progress</span>
+          {% endif %}
+        </p>
+        <div class="actions">
+          <a href="{% url 'workout-exercise-detail' we.id %}" class="btn-view">View</a>
+          <a href="{% url 'workout-exercise-update' we.id %}" class="btn-edit">Edit</a>
+          <a href="{% url 'workout-exercise-delete' we.id %}" class="btn-delete">Delete</a>
+        </div>
+      </div>
+    {% empty %}
+      <p class="no-data">No workout exercises yet.</p>
+    {% endfor %}
+  </div>
+</div>
 {% endblock %}
