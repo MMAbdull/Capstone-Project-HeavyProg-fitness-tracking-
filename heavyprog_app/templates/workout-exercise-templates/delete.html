@@ -1,11 +1,30 @@
-{% extends 'base.html' %}
-{% block content %}
-<h2>Delete Workout Exercise</h2>
-<p>Are you sure you want to delete <strong>{{ workout_exercise.exercise.name }}</strong> from <strong>{{ workout_exercise.workout.name }}</strong>?</p>
+{% extends "base.html" %}
+{% load static %}
 
-<form method="POST">
-  {% csrf_token %}
-  <button type="submit">Yes, Delete</button>
-</form>
-<a href="{% url 'workout-exercise-index' %}">Cancel</a>
+{% block title %}Delete Workout Exercise | HeavyProg{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'css/workout_exercises.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="workout-card">
+    <h2>Delete Workout Exercise</h2>
+    <p>Are you sure you want to delete the following workout exercise?</p>
+
+    <p><strong>Workout:</strong> {{ workout_exercise.workout.name }}</p>
+    <p><strong>Exercise:</strong> {{ workout_exercise.exercise.name }}</p>
+    <p><strong>Sets / Reps:</strong> {{ workout_exercise.sets }} / {{ workout_exercise.reps }}</p>
+    <p><strong>Weight:</strong> {{ workout_exercise.weight }} kg</p>
+    <p><strong>Status:</strong> {% if workout_exercise.completed %}Completed{% else %}In Progress{% endif %}</p>
+    {% if workout_exercise.notes %}
+        <p><strong>Notes:</strong> {{ workout_exercise.notes }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="{% url 'workout-exercise-index' %}" class="btn-cancel">Cancel</a>
+    </form>
+</div>
 {% endblock %}

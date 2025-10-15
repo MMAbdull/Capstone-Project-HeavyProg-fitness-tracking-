@@ -201,7 +201,7 @@ def workout_exercise_create(request):
     
     workouts = Workout.objects.filter(user=request.user)  
     exercises = Exercise.objects.all()
-    return render(request, 'workout-exercise-templates/workout_exercise_form.html', {'workouts': workouts, 'exercises': exercises})
+    return render(request, 'workout-exercise-templates/create.html', {'workouts': workouts, 'exercises': exercises})
 
 @login_required
 def workout_exercise_update(request, id):
@@ -222,7 +222,7 @@ def workout_exercise_update(request, id):
 
     workouts = Workout.objects.filter(user=request.user)  
     exercises = Exercise.objects.all()
-    return render(request, 'workout-exercise-templates/workout_exercise_form.html', {'workout_exercise': workout_exercise, 'workouts': workouts, 'exercises': exercises})
+    return render(request, 'workout-exercise-templates/update.html', {'workout_exercise': workout_exercise, 'workouts': workouts, 'exercises': exercises})
 
 @login_required
 def workout_exercise_delete(request, id):
